@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+process.env.REACT_APP_RAPIDAPI_KEY = 'ci-placeholder';
+process.env.REACT_APP_WEATHER_API_KEY = 'ci-placeholder';
+const code = await readFile('src/api.js', 'utf8');
+const api = await import('data:text/javascript;base64,' + Buffer.from(code).toString('base64'));
+assert.equal(api.geoApiOptions.headers['X-RapidAPI-Key'], process.env.REACT_APP_RAPIDAPI_KEY);
+assert.equal(api.WEATHER_API_KEY, process.env.REACT_APP_WEATHER_API_KEY);
+assert.ok(api.GEO_API_URL.startsWith('https://'));
+assert.ok(api.WEATHER_API_URL.startsWith('https://'));
+console.log('PASS: provider options use deployment configuration');

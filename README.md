@@ -1,11 +1,27 @@
-To run the app:
-NPM RUN START
+# Weather forecast (React)
 
-Dependencies:
-react-accessible-accordion
-react-select-async-paginate (work as a search with Debouncing Feature)
+A React app that shows the current weather and forecast for a city. Forked from [deepakdk0808/WeatherApi](https://github.com/deepakdk0808/WeatherApi).
 
-APIs used:
-https://wft-geo-db.p.rapidapi.com/v1/geo  ====> For getting Co-ordinates(lat,lon) of city
-https://api.openweathermap.org/data/2.5   ====> For getting Weather Data through Co-ordinates(lat,lon)
+## Features
 
+- City search with debounced suggestions
+- Current weather
+- Forecast in an expandable list
+
+## Built with
+
+React, OpenWeather API, GeoDB Cities API
+
+## Run locally
+
+1. Copy `.env.example` to `.env` and add your own API keys.
+2. Run:
+
+   ```sh
+   npm install
+   npm start
+   ```
+
+## Notes
+
+- Create React App puts these keys in the browser bundle, so use restricted keys.
